@@ -40,7 +40,7 @@
     <div class="opts">
       <label><input type="checkbox" id="chk-particle" checked> 虚词功能义项</label>
       <label><input type="checkbox" id="chk-pattern" checked> 特殊句式检测</label>
-      <label><input type="checkbox" id="chk-trad"> 显示繁体对照</label>
+      <label><input type="checkbox" id="chk-parallel"> 繁·简·白 三栏对照</label>
       <button id="btn-analyze" class="btn-primary">▶ 分析</button>
     </div>
   </section>
@@ -48,6 +48,22 @@
   <section class="panel result-panel">
     <h2>② 分析结果</h2>
     <div id="stats" class="stats">—</div>
+
+    <!-- 繁·简·白 三栏对照（parallel 模式） -->
+    <div id="parallel" class="parallel hidden">
+      <div class="parallel-col trad">
+        <div class="col-head">繁 · 原文（正体）</div>
+        <div id="p-trad" class="col-body">—</div>
+      </div>
+      <div class="parallel-col simp">
+        <div class="col-head">简 · 原文（简体）</div>
+        <div id="p-simp" class="col-body">—</div>
+      </div>
+      <div class="parallel-col baihua">
+        <div class="col-head">白 · 白话译文</div>
+        <div id="p-baihua" class="col-body">—</div>
+      </div>
+    </div>
 
     <div class="result-block">
       <div class="block-head">

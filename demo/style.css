@@ -113,8 +113,40 @@ footer{text-align:center;padding:20px 0;font-size:12px;color:var(--wood);border-
 footer .mini{font-size:11px;color:#a0988a;margin-top:4px}
 footer code{background:#ece8dd;padding:1px 5px;border-radius:2px;color:var(--ink)}
 
+/* ============================================================
+   繁·简·白 三栏对照
+   ============================================================ */
+.parallel{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  background:#fffdf7;border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:18px;
+}
+.parallel.hidden{display:none}
+.parallel-col{
+  border:1px solid var(--border);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;
+}
+.col-head{
+  padding:6px 12px;font-size:12px;font-weight:600;color:#fff;
+  letter-spacing:1px;
+}
+.parallel-col.trad .col-head{background:#6e5a44}      /* 木褐 */
+.parallel-col.simp .col-head{background:#2f6e6e}      /* 青瓷 */
+.parallel-col.baihua .col-head{background:#8b261d}     /* 朱砂 */
+.col-body{
+  padding:14px 16px;font-size:16px;line-height:2;min-height:120px;
+  background:#fdfaef;flex:1;
+}
+.parallel-col.trad .col-body{font-family:"KaiTi","STKaiti","楷体","Noto Serif CJK SC",serif}
+.parallel-col.simp .col-body{font-family:"Songti SC","SimSun","宋体","Noto Serif CJK SC",serif}
+.parallel-col.baihua .col-body{
+  font-size:15px;line-height:2.1;color:#4a2a24;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+.baihua-text p{margin:0 0 6px 0}
+.parallel-col .col-body p{margin:0 0 4px 0}
+
 /* responsive */
 @media(max-width:900px){
   main{grid-template-columns:1fr}
   header{flex-direction:column;gap:8px}
+  .parallel{grid-template-columns:1fr}
 }

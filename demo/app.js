@@ -47,6 +47,11 @@ function renderAnnotated(tokens, form) {
     const isPunct = t.pos === 'x';
     if (isPunct) { html += `<span class="gloss-tok gloss-x">${esc(display)}</span>`; continue; }
 
+    // 检查是否需要加注释图标
+    const wordKey = t.w; // 用分词形式查
+    const hasNoteIcon = Shiwen.NOTE_WORDS.has(wordKey) || Shiwen.NOTE_ENTRIES.has(wordKey);
+    const hasGlossCard = Shiwen.NOTE_ENTRIES.has(wordKey); // 能弹出深层讲解卡
+
     let tip = `${esc(display)}\n【词性】${esc(t.zh)} (${esc(t.en)})`;
     let extra = '';
     if (t.func) {
@@ -54,8 +59,17 @@ function renderAnnotated(tokens, form) {
       const badge = t.func.split('·')[0];
       extra = `<span class="gloss-func-badge">${esc(badge)}</span>`;
     }
-    html += `<span class="gloss-tok gloss-${esc(t.pos)}" title="${tip}">
-      ${esc(display)}${extra}
+    // 注释图标
+    let iconHtml = '';
+    if (hasGlossCard) {
+      iconHtml = `<button class="note-icon" data-note="${esc(wordKey)}" title="点击查看完整讲解">ⓘ</button>`;
+    } else if (hasNoteIcon) {
+      // 虚词但没有单独卡，标记一下
+      iconHtml = `<span class="note-icon-dim" title="悬停看功能义项">ⓘ</span>`;
+    }
+
+    html += `<span class="gloss-tok gloss-${esc(t.pos)}${hasGlossCard?' has-gloss':''}" title="${tip}">
+      ${esc(display)}${extra}${iconHtml}
       <span class="gloss-tag">${esc(t.en)}</span>
     </span>`;
   }
@@ -175,6 +189,33 @@ function render() {
   $('#json-out').textContent = JSON.stringify({ tokens: r.tokens, patterns: r.patterns, meta: r.posCount }, null, 2);
 }
 
+// 绑定 gloss modal 交互
+function showGlossCard(key) {
+  const entry = Shiwen.GLOSS_ENTRIES[key];
+  if (!entry) return;
+  $('#gc-icon').textContent = entry.icon || key;
+  $('#gc-title').textContent = entry.title;
+  $('#gc-cat').textContent = entry.category;
+
+  // 渲染 levels
+  const html = entry.levels.map(l => `
+    <div class="gc-level">
+      <div class="gc-lv-tag">${esc(l.tag)}</div>
+      <div class="gc-lv-body">
+        <div class="gc-lv-head">${esc(l.head)}</div>
+        <div class="gc-lv-desc">${l.body}</div>
+      </div>
+    </div>
+  `).join('');
+  $('#gc-body').innerHTML = html;
+  $('#gc-tip').textContent = entry.tip || '';
+
+  $('#gloss-modal').classList.remove('hidden');
+}
+function hideGlossCard() {
+  $('#gloss-modal').classList.add('hidden');
+}
+
 // 绑定
 document.addEventListener('DOMContentLoaded', () => {
   $('#text-area').addEventListener('input', render);
@@ -185,5 +226,18 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#text-area').value = p ? p.simp : '';
     render();
   }));
+
+  // gloss modal 交互
+  $(document).addEventListener('click', (e) => {
+    if (e.target.classList.contains('note-icon')) {
+      e.stopPropagation();
+      showGlossCard(e.target.dataset.note);
+    }
+    if (e.target === $('#gc-close') || e.target.classList.contains('gloss-modal')) {
+      hideGlossCard();
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideGlossCard(); });
+
   render();
 });

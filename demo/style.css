@@ -144,6 +144,20 @@ footer code{background:#ece8dd;padding:1px 5px;border-radius:2px;color:var(--ink
 .baihua-text p{margin:0 0 6px 0}
 .parallel-col .col-body p{margin:0 0 4px 0}
 
+/* 白话栏 虚词译义提示 */
+.bh-particle-hint{
+  margin:2px 0 10px 0;padding:6px 10px;background:#f5ebe0;border-left:3px solid var(--seal);
+  border-radius:0 3px 3px 0;display:flex;flex-wrap:wrap;gap:10px;
+}
+.bh-ph{
+  font-size:12px;color:#6e5a44;display:inline-flex;align-items:baseline;gap:3px;
+}
+.bh-ph b{color:var(--seal);font-weight:600;font-family:"KaiTi","STKaiti",serif;font-size:14px}
+.bh-ph sub{
+  font-size:9px;color:#888;font-weight:400;vertical-align:baseline;margin-left:1px;
+}
+.bh-bai{color:#2f6e6e;font-weight:500}
+
 /* responsive */
 @media(max-width:900px){
   main{grid-template-columns:1fr}

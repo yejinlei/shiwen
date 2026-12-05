@@ -1,4 +1,4 @@
-// shiwen demo UI 逻辑 — 支持繁·简·白 三栏对照
+// shiwen demo UI 逻辑 — 文言批注 + 繁·简·白 三栏对照
 const PRESETS = {
   '德行1': {
     simp: '陈仲举言为士则，行为世范，登车揽辔，有澄清天下之志。为豫章太守，至，便问徐孺子所在，欲先看之。',
@@ -28,17 +28,77 @@ const PRESETS = {
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-
 function esc(s) { return String(s || '').replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' })[c]); }
 
 function getPresetText() {
-  // 如果是预设按钮填的，返回预设对象（有 baihua）；否则 null
   const ta = $('#text-area');
   const val = ta.value.trim();
   for (const key of Object.keys(PRESETS)) {
     if (val === PRESETS[key].simp) return PRESETS[key];
   }
   return null;
+}
+
+// 渲染带词性标注的 token 串
+function renderAnnotated(tokens, form) {
+  let html = '';
+  for (const t of tokens) {
+    const display = form === 'trad' ? t.trad : (form === 'simp' ? t.simp : t.w);
+    const isPunct = t.pos === 'x';
+    if (isPunct) { html += `<span class="gloss-tok gloss-x">${esc(display)}</span>`; continue; }
+
+    let tip = `${esc(display)}\n【词性】${esc(t.zh)} (${esc(t.en)})`;
+    let extra = '';
+    if (t.func) {
+      tip += `\n【功能义项】${esc(t.func)}`;
+      const badge = t.func.split('·')[0];
+      extra = `<span class="gloss-func-badge">${esc(badge)}</span>`;
+    }
+    html += `<span class="gloss-tok gloss-${esc(t.pos)}" title="${tip}">
+      ${esc(display)}${extra}
+      <span class="gloss-tag">${esc(t.en)}</span>
+    </span>`;
+  }
+  return html;
+}
+
+// 白话栏：每句先放白话译文，下面列出本句虚词的白话译义提示
+function renderBaihuaAnnotated(text, tokens) {
+  // 把文本按标点分句，再按分句过滤出该句的虚词
+  const sentences = text.split(/(?<=[，。；！？、])/u).filter(s => s.trim());
+  const lines = [];
+  let tokenIdx = 0;
+
+  for (const sent of sentences) {
+    // 找这个分句对应的 token range
+    const sentEnd = sent.trim();
+    while (tokenIdx < tokens.length) {
+      const t = tokens[tokenIdx];
+      if (t.pos === 'x' || sent.includes(t.w) || sent.includes(t.trad) || sent.includes(t.simp)) break;
+      tokenIdx++;
+    }
+    // 收集本句虚词
+    const sentEndIdx = tokenIdx; // 粗略
+    const partInSent = [];
+    // 更精确：遍历 token，只要 token.w 在 sent 里就收集
+    for (const t of tokens) {
+      if (t.func && (sent.includes(t.w) || sent.includes(t.trad) || sent.includes(t.simp))) {
+        partInSent.push(t);
+      }
+    }
+
+    let line = `<p>${esc(sentEnd)}</p>`;
+    if (partInSent.length) {
+      line += `<div class="bh-particle-hint">`;
+      partInSent.forEach(t => {
+        const bh = t.baihua || '（无实义）';
+        line += `<span class="bh-ph"><b>${esc(t.trad)}</b><sub>${esc(t.func.split('·')[0])}</sub> → <b class="bh-bai">${esc(bh)}</b></span>`;
+      });
+      line += `</div>`;
+    }
+    lines.push(line);
+  }
+  return lines.join('');
 }
 
 function render() {
@@ -50,49 +110,45 @@ function render() {
     return;
   }
 
-  const opts = {
-    useParticle: $('#chk-particle').checked,
-    usePattern: $('#chk-pattern').checked,
-  };
-  const r = Shiwen.analyze(text, opts);
+  const useAnnotation = $('#chk-annotation').checked;
+  const usePattern = true;
   const isParallel = $('#chk-parallel').checked;
   const preset = getPresetText();
+
+  const r = Shiwen.analyze(text, { useParticle: useAnnotation, usePattern });
 
   // --- 三栏对照 ---
   if (isParallel) {
     $('#parallel').classList.remove('hidden');
-    const trad = Shiwen.to_trad(text);
-    const simp = Shiwen.to_simp(text);
+    if (useAnnotation) {
+      // 繁/简 栏：带词性标注 token 串
+      $('#p-trad').innerHTML = renderAnnotated(r.tokens, 'trad');
+      $('#p-simp').innerHTML = renderAnnotated(r.tokens, 'simp');
+    } else {
+      // 不带注释：纯文本
+      $('#p-trad').innerHTML = `<p>${esc(Shiwen.to_trad(text)).replace(/\n/g,'</p><p>')}</p>`;
+      $('#p-simp').innerHTML = `<p>${esc(Shiwen.to_simp(text)).replace(/\n/g,'</p><p>')}</p>`;
+    }
+    // 白话栏：总是有译文 + 虚词白话译义提示
     const baihua = preset ? preset.baihua : '（点击上方预设故事可查看内置白话译文，自定义文本请手动输入译文）';
-    $('#p-trad').innerHTML = `<p>${esc(trad).replace(/\n/g,'</p><p>')}</p>`;
-    $('#p-simp').innerHTML = `<p>${esc(simp).replace(/\n/g,'</p><p>')}</p>`;
-    $('#p-baihua').innerHTML = `<p class="baihua-text">${esc(baihua).replace(/\n/g,'</p><p>')}</p>`;
+    if (useAnnotation && preset) {
+      $('#p-baihua').innerHTML = renderBaihuaAnnotated(baihua, r.tokens);
+    } else {
+      $('#p-baihua').innerHTML = `<p>${esc(baihua).replace(/\n/g,'</p><p>')}</p>`;
+    }
   } else {
     $('#parallel').classList.add('hidden');
   }
 
-  // --- 逐词标注 ---
-  let html = '';
-  for (const t of r.tokens) {
-    const isPunct = t.pos === 'x';
-    if (isPunct) { html += `<span class="gloss-tok gloss-x">${esc(t.w)}</span>`; continue; }
-
-    let tip = `${esc(t.w)}\n【词性】${esc(t.zh)} (${esc(t.en)})`;
-    let extra = '';
-    if (t.func) {
-      tip += `\n【功能义项】${esc(t.func)}`;
-      const badge = t.func.split('·')[0];
-      extra = `<span class="gloss-func-badge">${esc(badge)}</span>`;
-    }
-    html += `<span class="gloss-tok gloss-${esc(t.pos)}" title="${tip}">
-      ${esc(t.w)}${extra}
-      <span class="gloss-tag">${esc(t.en)}</span>
-    </span>`;
+  // --- 逐词标注（主面板） ---
+  if (useAnnotation) {
+    $('#tokens').innerHTML = renderAnnotated(r.tokens, 'simp');
+  } else {
+    $('#tokens').innerHTML = `<p>${esc(text).replace(/\n/g,'</p><p>')}</p>`;
   }
-  $('#tokens').innerHTML = html;
 
   // --- 统计 ---
-  $('#stats').innerHTML = `共 <b>${r.tokenCount}</b> token / <b>${r.tokens.filter(t=>t.pos!=='x').length}</b> 有效词 · 虚词带义项 <b>${r.particleCount}</b> · 句式命中 <b>${r.patterns.length}</b>${isParallel ? ' · 三栏对照开启' : ''}`;
+  $('#stats').innerHTML = `共 <b>${r.tokenCount}</b> token / <b>${r.tokens.filter(t=>t.pos!=='x').length}</b> 有效词 · 虚词 <b>${r.particleCount}</b> · 句式 <b>${r.patterns.length}</b>`;
 
   // --- 句式 ---
   const pb = $('#patterns-block');
@@ -101,9 +157,7 @@ function render() {
     $('#patterns').innerHTML = r.patterns.map(p =>
       `<span class="pat">${esc(p.type)}：<code>${esc(p.match)}</code></span>`
     ).join('');
-  } else {
-    pb.classList.add('hidden');
-  }
+  } else { pb.classList.add('hidden'); }
 
   // --- 词性统计条 ---
   const posOrder = ['person','place','noun','verb','adj','pron','adv','prep','conj','particle','idiom','num'];
@@ -125,7 +179,7 @@ function render() {
 document.addEventListener('DOMContentLoaded', () => {
   $('#text-area').addEventListener('input', render);
   $('#btn-analyze').addEventListener('click', render);
-  ['chk-particle','chk-pattern','chk-parallel'].forEach(id => $(`#${id}`).addEventListener('change', render));
+  ['chk-annotation','chk-parallel'].forEach(id => $(`#${id}`).addEventListener('change', render));
   $$('.presets button').forEach(b => b.addEventListener('click', () => {
     const p = PRESETS[b.dataset.preset];
     $('#text-area').value = p ? p.simp : '';

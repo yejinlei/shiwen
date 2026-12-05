@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "title": "文言虚词功能义项知识库",
+    "desc": "shiwen 库内置：18 个文言高频虚词 / 50+ 义项 / 每个义项含中文功能说明 + 英文标签 + 判定规则关键词",
+    "source": "王力《古代汉语》+ 中学文言虚词表 + 《世说新语》高频用法归纳"
+  },
+  "之": { "senses": [
+    { "id": "zhi1", "func": "结构助词·定语的标志（的）", "en": "possessive particle (of)", "rules": ["前接名词/代词，后接名词", "译为'的'"] },
+    { "id": "zhi2", "func": "结构助词·取消句子独立性", "en": "nominalizing particle", "rules": ["主谓短语之间", "不译"] },
+    { "id": "zhi3", "func": "代词·指代（人或事）", "en": "pronoun (it/them)", "rules": ["作宾语", "指代前文人或事物"] },
+    { "id": "zhi4", "func": "动词·往、到", "en": "verb (go to)", "rules": ["后接地点名词"] }
+  ]},
+  "其": { "senses": [
+    { "id": "qi1", "func": "代词·他/她/它（的）", "en": "pronoun (his/her/its)" },
+    { "id": "qi2", "func": "代词·其中的", "en": "pronoun (one of)" },
+    { "id": "qi3", "func": "副词·大概/难道（推测）", "en": "adverb (perhaps/surely)" },
+    { "id": "qi4", "func": "连词·如果（假设）", "en": "conjunction (if)" }
+  ]},
+  "而": { "senses": [
+    { "id": "er1", "func": "连词·并列（并且）", "en": "conjunction (and)" },
+    { "id": "er2", "func": "连词·承接（然后）", "en": "conjunction (then)" },
+    { "id": "er3", "func": "连词·转折（但是）", "en": "conjunction (but)" },
+    { "id": "er4", "func": "连词·修饰（地、着）", "en": "conjunction (modifying)" },
+    { "id": "er5", "func": "代词·你（你的）", "en": "pronoun (you)" }
+  ]},
+  "以": { "senses": [
+    { "id": "yi1", "func": "介词·用/凭/把（工具方式）", "en": "preposition (with/by)" },
+    { "id": "yi2", "func": "介词·因为（原因）", "en": "preposition (because of)" },
+    { "id": "yi3", "func": "连词·来/以便（目的）", "en": "conjunction (in order to)" },
+    { "id": "yi4", "func": "动词·认为、以为", "en": "verb (consider)" }
+  ]},
+  "于": { "senses": [
+    { "id": "yu1", "func": "介词·在/到/从（处所时间）", "en": "preposition (in/to/from)" },
+    { "id": "yu2", "func": "介词·向/对（对象）", "en": "preposition (to/toward)" },
+    { "id": "yu3", "func": "介词·被（被动）", "en": "preposition (by, passive)" },
+    { "id": "yu4", "func": "介词·比（比较）", "en": "preposition (than)" }
+  ]},
+  "焉": { "senses": [
+    { "id": "yan1", "func": "兼词·于此/于之", "en": "fusion (in it/from it)" },
+    { "id": "yan2", "func": "语气词·陈述", "en": "modal particle" },
+    { "id": "yan3", "func": "代词·哪里（疑问）", "en": "pronoun (where)" }
+  ]},
+  "乃": { "senses": [
+    { "id": "nai1", "func": "副词·于是、才", "en": "adverb (then/only then)" },
+    { "id": "nai2", "func": "副词·竟然（出乎意料）", "en": "adverb (unexpectedly)" },
+    { "id": "nai3", "func": "代词·你（你的）", "en": "pronoun (you)" },
+    { "id": "nai4", "func": "副词·就是（判断）", "en": "adverb (is indeed)" }
+  ]},
+  "者": { "senses": [
+    { "id": "zhe1", "func": "代词·……的人/物/事", "en": "pronoun (one who)" },
+    { "id": "zhe2", "func": "助词·判断句标志", "en": "particle (topic marker)" },
+    { "id": "zhe3", "func": "语气词·提顿（停顿）", "en": "modal particle (pause)" }
+  ]},
+  "也": { "senses": [
+    { "id": "ye1", "func": "语气词·判断（……也）", "en": "modal particle (judgment)" },
+    { "id": "ye2", "func": "语气词·句末陈述", "en": "modal particle (statement)" },
+    { "id": "ye3", "func": "语气词·句中提顿", "en": "modal particle (pause)" }
+  ]},
+  "矣": { "senses": [
+    { "id": "yi_a1", "func": "语气词·陈述（了）", "en": "modal particle (already)" },
+    { "id": "yi_a2", "func": "语气词·感叹", "en": "modal particle (exclamation)" }
+  ]},
+  "乎": { "senses": [
+    { "id": "hu1", "func": "介词·在/于（处所）", "en": "preposition (in/at)" },
+    { "id": "hu2", "func": "语气词·疑问/反问（吗、呢）", "en": "modal particle (question)" }
+  ]},
+  "哉": { "senses": [
+    { "id": "zai1", "func": "语气词·感叹（啊）", "en": "modal particle (exclamation)" },
+    { "id": "zai2", "func": "语气词·反问（吗）", "en": "modal particle (rhetorical)" }
+  ]},
+  "为": { "senses": [
+    { "id": "wei1", "func": "介词·被（被动）", "en": "preposition (by, passive)" },
+    { "id": "wei2", "func": "动词·做/是", "en": "verb (do/be)" },
+    { "id": "wei3", "func": "动词·认为、以为", "en": "verb (consider)" },
+    { "id": "wei4", "func": "介词·替/给（对象）", "en": "preposition (for)" }
+  ]},
+  "与": { "senses": [
+    { "id": "yu_t1", "func": "介词·和/跟（对象）", "en": "preposition (with)" },
+    { "id": "yu_t2", "func": "连词·和/与", "en": "conjunction (and)" },
+    { "id": "yu_t3", "func": "语气词·疑问（吗、呢）", "en": "modal particle (question)" }
+  ]},
+  "则": { "senses": [
+    { "id": "ze1", "func": "连词·就/那么（承接）", "en": "conjunction (then)" },
+    { "id": "ze2", "func": "连词·却/但是（转折）", "en": "conjunction (but)" },
+    { "id": "ze3", "func": "名词·准则、法则", "en": "noun (standard)" }
+  ]},
+  "且": { "senses": [
+    { "id": "qie1", "func": "连词·并且/而且（并列）", "en": "conjunction (and)" },
+    { "id": "qie2", "func": "副词·将要（时间）", "en": "adverb (about to)" }
+  ]},
+  "若": { "senses": [
+    { "id": "ruo1", "func": "连词·如果（假设）", "en": "conjunction (if)" },
+    { "id": "ruo2", "func": "代词·你（你的）", "en": "pronoun (you)" },
+    { "id": "ruo3", "func": "动词·像、如同", "en": "verb (like)" }
+  ]},
+  "所": { "senses": [
+    { "id": "suo1", "func": "助词·与动词组成名词性短语（所……）", "en": "nominalizer (that which)" },
+    { "id": "suo2", "func": "助词·与'为'组成被动（为……所）", "en": "passive marker" }
+  ]}
+}

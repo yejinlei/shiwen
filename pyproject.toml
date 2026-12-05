@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shiwen"
+version = "0.1.0"
+description = "零编译依赖的文言文（先秦至晚清）分词 / 词性标注 / 虚词功能义项 / 特殊句式检测库"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.7"
+authors = [{name = "shiwen contributors"}]
+dependencies = [
+    "jieba>=0.42.1",
+    "opencc-python-reimplemented>=0.1.7",
+]
+
+[project.scripts]
+shiwen = "shiwen.__main__:main"

@@ -1,0 +1,120 @@
+/* shiwen demo playground — 文言文分析可视化样式 */
+:root{
+  --bg:#f7f4ec;        /* 宣纸米黄 */
+  --ink:#2a2420;       /* 墨色 */
+  --seal:#8b261d;      /* 印章朱砂 */
+  --celadon:#2f6e6e;   /* 青瓷 */
+  --wood:#6e5a44;      /* 木褐 */
+  --border:#d4c9b5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Noto Serif SC","Songti SC","Source Han Serif SC",serif}
+a{color:var(--celadon)}
+
+header{
+  padding:18px 32px;background:#fffdf7;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+header .brand h1{margin:0;font-size:28px;letter-spacing:2px;color:var(--ink)}
+header .brand h1 .ver{font-size:12px;color:var(--wood);margin-left:8px;font-family:monospace}
+header .brand p{margin:4px 0 0 0;font-size:13px;color:var(--wood)}
+header nav a{margin-left:16px;font-size:13px;text-decoration:none}
+header nav a:hover{border-bottom:1px solid var(--celadon)}
+
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 32px;max-width:1400px;margin:0 auto}
+.panel{background:#fffdf7;border:1px solid var(--border);border-radius:6px;padding:18px 22px}
+.panel h2{margin:0 0 14px 0;font-size:16px;color:var(--celadon);letter-spacing:1px;border-bottom:1px dashed var(--border);padding-bottom:8px}
+
+textarea{
+  width:100%;min-height:180px;border:1px solid var(--border);border-radius:4px;
+  padding:12px;font-size:16px;line-height:2;font-family:inherit;background:#fff;resize:vertical;
+}
+.presets{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.presets button{
+  border:1px solid var(--border);background:#fff;padding:4px 10px;border-radius:14px;
+  font-size:12px;cursor:pointer;color:var(--ink);font-family:inherit;
+}
+.presets button:hover{background:#ece8dd;border-color:var(--celadon)}
+.opts{margin-top:12px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.opts label{font-size:13px;cursor:pointer}
+.btn-primary{
+  margin-left:auto;background:var(--seal);color:#fff;border:none;
+  padding:8px 22px;border-radius:4px;font-size:13px;font-family:inherit;cursor:pointer;
+}
+.btn-primary:hover{filter:brightness(1.08)}
+
+.stats{font-size:13px;color:var(--wood);margin-bottom:12px}
+.stats b{color:var(--seal);font-weight:600}
+
+.result-block{background:#fdfaef;border:1px solid var(--border);border-radius:4px;padding:12px 16px;margin-bottom:14px}
+.result-block.hidden{display:none}
+.block-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;font-weight:600;color:var(--celadon)}
+.block-head .tip{font-size:11px;font-weight:400;color:#a0988a}
+
+/* 逐词标注 */
+.tokens{font-size:17px;line-height:3;padding:8px 2px}
+.gloss-tok{
+  position:relative;display:inline-block;margin:0 2px;padding:0 1px;
+  border-bottom:1px dotted var(--border);cursor:help;font-weight:500;min-width:12px;
+  transition:background-color .15s;border-radius:2px;
+}
+.gloss-tok:hover{background:#efe8d6}
+.gloss-tag{display:block;font-size:9px;line-height:1;text-align:center;margin-top:1px;font-family:ui-monospace,Consolas,monospace;opacity:.8;letter-spacing:.3px}
+.gloss-func-badge{
+  display:inline-block;font-size:9px;padding:0 4px;margin-left:2px;border-radius:3px;line-height:1.3;
+  background:#4a3f35;color:#f5efe0;vertical-align:super;
+}
+.gloss-trad{display:block;font-size:10px;color:#8b5a2b;font-weight:400;line-height:1}
+
+/* 词性配色 */
+.gloss-nr,.gloss-nrfg,.gloss-nrt{color:#1f4e5f}
+.gloss-ns{color:#3d7a8a}
+.gloss-n{color:#1e6b3a}
+.gloss-v{color:#8b261d}
+.gloss-a{color:#8c6200}
+.gloss-r{color:#5a4632}
+.gloss-d{color:#6a6a72}
+.gloss-p{color:#4a4a52}
+.gloss-c{color:#4a4a52}
+.gloss-u{color:#8a8a93;border-bottom-style:none !important}
+.gloss-y{color:#6b4a6b;border-bottom-style:none !important}
+.gloss-i{color:#8b261d;font-style:italic}
+.gloss-x{color:#999;border:none !important;cursor:default;margin:0;padding:0}
+.gloss-f{color:#5c7a6b}
+.gloss-s{color:#5c7a6b}
+.gloss-t{color:#5c7a6b}
+.gloss-m{color:#7a6348}
+.gloss-q{color:#7a6348}
+
+/* 句式 */
+.patterns{display:flex;flex-wrap:wrap;gap:6px}
+.pat{font-size:12px;padding:3px 10px;background:#eef5f6;border:1px solid var(--celadon);border-radius:10px;color:#2c4a52}
+.pat code{font-family:inherit;color:var(--seal)}
+
+/* 词性统计 */
+.pos-bar{display:flex;flex-direction:column;gap:4px}
+.pos-row{display:flex;align-items:center;gap:8px}
+.pos-lbl{width:42px;font-size:12px;color:var(--wood)}
+.pos-bar-inner{flex:1;height:14px;background:#ece8dd;border-radius:2px}
+.pos-num{width:28px;font-size:12px;color:var(--celadon);font-family:monospace;text-align:right}
+
+.json-out{background:#2a2420;color:#e8dcc8;padding:14px;border-radius:4px;font-size:11px;line-height:1.5;max-height:200px;overflow:auto;margin:0}
+
+.hint{color:#a0988a;font-size:14px}
+
+/* 图例 */
+.legend{max-width:1400px;margin:24px auto 40px;padding:0 32px}
+.legend h3{margin:18px 0 10px 0;font-size:14px;color:var(--wood)}
+.legend-grid{display:flex;flex-wrap:wrap;gap:14px;padding:14px 16px;background:#fffdf7;border:1px solid var(--border);border-radius:4px}
+.legend-grid .gloss-tok{cursor:default;border-bottom:1px dotted var(--border)}
+.legend-grid .gloss-tag{display:block;font-size:8px;opacity:.7}
+
+footer{text-align:center;padding:20px 0;font-size:12px;color:var(--wood);border-top:1px solid var(--border);margin-top:10px}
+footer .mini{font-size:11px;color:#a0988a;margin-top:4px}
+footer code{background:#ece8dd;padding:1px 5px;border-radius:2px;color:var(--ink)}
+
+/* responsive */
+@media(max-width:900px){
+  main{grid-template-columns:1fr}
+  header{flex-direction:column;gap:8px}
+}

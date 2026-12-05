@@ -1,0 +1,105 @@
+<!-- shiwen playground — 文言文分析在线演示 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>shiwen · 文言文处理库 demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="shiwen 零编译文言文处理库在线 playground：分词 + 词性 + 虚词功能义项 + 特殊句式">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>shiwen<span class="ver">v0.1.0</span></h1>
+    <p>零编译依赖的文言文处理库 · 分词 / 词性 / 虚词功能义项 / 特殊句式</p>
+  </div>
+  <nav>
+    <a href="https://github.com/yejinlei/shiwen" target="_blank">GitHub</a>
+    <a href="https://github.com/yejinlei/shiwen#install" target="_blank">Install</a>
+    <a href="https://pypi.org/project/shiwen/" target="_blank">PyPI</a>
+  </nav>
+</header>
+
+<main>
+  <section class="panel input-panel">
+    <h2>① 输入文言文</h2>
+    <textarea id="text-area" spellcheck="false" placeholder="在此粘贴文言文本，或点下方示例...">陈仲举言为士则，行为世范，登车揽辔，有澄清天下之志。
+管宁、华歆共园中锄菜，见地有片金。
+周处年少时，凶强侠气，为乡里所患。
+己所不欲，勿施于人。
+师者，所以传道受业解惑也。</textarea>
+    <div class="presets">
+      <button data-preset="德行1">德行·1 陈仲举</button>
+      <button data-preset="割席">德行·11 管宁割席</button>
+      <button data-preset="周处">自新·1 周处除三害</button>
+      <button data-preset="雪夜">任诞·47 雪夜访戴</button>
+      <button data-preset="论语">论语·颜渊</button>
+      <button data-preset="滕王阁">滕王阁序（选段）</button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="chk-particle" checked> 虚词功能义项</label>
+      <label><input type="checkbox" id="chk-pattern" checked> 特殊句式检测</label>
+      <label><input type="checkbox" id="chk-trad"> 显示繁体对照</label>
+      <button id="btn-analyze" class="btn-primary">▶ 分析</button>
+    </div>
+  </section>
+
+  <section class="panel result-panel">
+    <h2>② 分析结果</h2>
+    <div id="stats" class="stats">—</div>
+
+    <div class="result-block">
+      <div class="block-head">
+        <span>📖 逐词标注</span>
+        <span class="tip">悬停查看完整功能 / 英文标签 / 判定规则</span>
+      </div>
+      <div id="tokens" class="tokens">点上方「▶ 分析」开始…</div>
+    </div>
+
+    <div id="patterns-block" class="result-block hidden">
+      <div class="block-head"><span>🔍 特殊句式检测</span></div>
+      <div id="patterns" class="patterns"></div>
+    </div>
+
+    <div class="result-block">
+      <div class="block-head"><span>📊 词性统计</span></div>
+      <div id="pos-bar" class="pos-bar"></div>
+    </div>
+
+    <details>
+      <summary>🗂️ 原始 JSON 输出（analyze() 直接返回）</summary>
+      <pre id="json-out" class="json-out"></pre>
+    </details>
+  </section>
+</main>
+
+<section class="legend">
+  <h3>词性配色图例</h3>
+  <div class="legend-grid">
+    <span class="gloss-tok gloss-nr">人名<br><small>person</small></span>
+    <span class="gloss-tok gloss-ns">地名<br><small>place</small></span>
+    <span class="gloss-tok gloss-n">名词<br><small>noun</small></span>
+    <span class="gloss-tok gloss-v">动词<br><small>verb</small></span>
+    <span class="gloss-tok gloss-a">形容<br><small>adj</small></span>
+    <span class="gloss-tok gloss-r">代词<br><small>pron</small></span>
+    <span class="gloss-tok gloss-d">副词<br><small>adv</small></span>
+    <span class="gloss-tok gloss-p">介词<br><small>prep</small></span>
+    <span class="gloss-tok gloss-c">连词<br><small>conj</small></span>
+    <span class="gloss-tok gloss-u">助词<br><small>particle</small></span>
+    <span class="gloss-tok gloss-y">语气<br><small>particle</small></span>
+    <span class="gloss-tok gloss-m">数词<br><small>num</small></span>
+    <span class="gloss-tok gloss-q">量词<br><small>quant</small></span>
+    <span class="gloss-tok gloss-x">标点<br><small>punct</small></span>
+  </div>
+</section>
+
+<footer>
+  <p>shiwen · Apache-2.0 · <a href="https://github.com/yejinlei/shiwen" target="_blank">github.com/yejinlei/shiwen</a></p>
+  <p class="mini">本 demo 前端复刻 shiwen v0.1.0 核心逻辑（分词近似 + 6 条纠错规则 + 虚词判定 + 句式检测）。生产环境请 <code>pip install shiwen</code>。</p>
+</footer>
+
+<script src="shiwen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
